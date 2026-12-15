@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LumaDot · WebGL2 Halftone Liquid Wave Playground</title>
+  <link rel="stylesheet" href="./playground/playground.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- 左侧主渲染舞台 -->
+    <main class="stage" id="stage">
+      <div class="canvas-wrap">
+        <canvas id="glCanvas"></canvas>
+      </div>
+      <div class="shortcut-hint">按 <kbd>R</kbd> 随机重组 · 按 <kbd>Space</kbd> 暂停/继续</div>
+    </main>
+
+    <!-- 右侧实时参数控制面板 -->
+    <aside class="control-panel" aria-label="Shader 参数控制面板">
+      <header class="panel-header">
+        <div class="title-group">
+          <h1>Halftone Liquid Wave</h1>
+          <p>WebGL2 · 4D Simplex 双重域扭曲色散</p>
+        </div>
+        <span class="fps-badge" id="fpsBadge">60 FPS</span>
+      </header>
+
+      <!-- 循环时间轴控制盒 -->
+      <section class="timeline-box">
+        <div class="timeline-top">
+          <button type="button" class="btn-pill btn-primary-subtle" id="togglePlayBtn">暂停</button>
+          <span class="time-readout" id="timeReadout">00.00s / 10.00s</span>
+          <button type="button" class="btn-pill btn-dark-subtle" id="randomSeedBtn" title="随机重组流体形态 (快捷键 R)">重组</button>
+        </div>
+        <div class="slider-track-wrap timeline-slider-wrap">
+          <input
+            type="range"
+            id="timelineScrubber"
+            class="styled-range"
+            min="0"
+            max="10"
+            step="0.01"
+            value="0"
+          />
+        </div>
+      </section>
+
+      <!-- 参数列表 -->
+      <div class="params-scroll" id="paramsContainer">
+        <div class="section-label">核心参数</div>
+        <div id="coreParamsGroup" class="param-list"></div>
+
+        <div class="section-label section-label-spaced">流体涌动细节</div>
+        <div id="fluidParamsGroup" class="param-list"></div>
+      </div>
+
+      <!-- 底部操作按钮 -->
+      <footer class="panel-footer">
+        <button type="button" class="footer-btn btn-reset" id="resetBtn">重置默认</button>
+        <button type="button" class="footer-btn btn-copy" id="copyJsonBtn">复制参数 JSON</button>
+      </footer>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">已复制参数 JSON</div>
+
+  <script src="./src/lumadot.js"></script>
+  <script src="./playground/playground.js"></script>
+</body>
+</html>

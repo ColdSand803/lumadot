@@ -1,0 +1,38 @@
+{
+  "name": "lumadot",
+  "version": "0.1.0",
+  "description": "Zero-dependency WebGL2 Halftone Liquid Wave shader & AI image generation loading effect (4D Simplex double domain-warped chromatic dispersion).",
+  "main": "./src/lumadot.js",
+  "files": [
+    "src",
+    "index.html",
+    "playground",
+    "examples",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "preview": "npx -y serve . -l 8765"
+  },
+  "keywords": [
+    "webgl2",
+    "glsl",
+    "shader",
+    "halftone",
+    "liquid-wave",
+    "chromatic-aberration",
+    "simplex-noise",
+    "domain-warping",
+    "gemini",
+    "ai-loader",
+    "image-generation"
+  ],
+  "author": "ColdSand803",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ColdSand803/lumadot.git"
+  },
+  "homepage": "https://github.com/ColdSand803/lumadot#readme"
+}
