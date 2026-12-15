@@ -13,7 +13,9 @@
       <div class="canvas-wrap">
         <canvas id="glCanvas"></canvas>
       </div>
-      <div class="shortcut-hint">按 <kbd>R</kbd> 随机重组 · 按 <kbd>Space</kbd> 暂停/继续</div>
+      <div class="shortcut-hint">
+        按 <kbd>R</kbd> 随机重组 · 按 <kbd>I</kbd> 模拟出图揭晓 · 按 <kbd>Space</kbd> 暂停/继续
+      </div>
     </main>
 
     <!-- 右侧实时参数控制面板 -->
@@ -26,7 +28,7 @@
         <span class="fps-badge" id="fpsBadge">60 FPS</span>
       </header>
 
-      <!-- 循环时间轴控制盒 -->
+      <!-- 循环时间轴与出图揭晓预览盒 -->
       <section class="timeline-box">
         <div class="timeline-top">
           <button type="button" class="btn-pill btn-primary-subtle" id="togglePlayBtn">暂停</button>
@@ -44,6 +46,15 @@
             value="0"
           />
         </div>
+        <div class="reveal-bar">
+          <button type="button" class="reveal-btn" id="revealDemoBtn" title="预览从流体彩色网点丝滑溶解到真实图片 (快捷键 I)">
+            ✨ 模拟出图揭晓
+          </button>
+          <label class="upload-btn" for="uploadImgInput" title="选择本地图片测试揭晓过渡">
+            换图
+          </label>
+          <input type="file" id="uploadImgInput" accept="image/*" hidden />
+        </div>
       </section>
 
       <!-- 参数列表 -->
@@ -57,10 +68,50 @@
 
       <!-- 底部操作按钮 -->
       <footer class="panel-footer">
-        <button type="button" class="footer-btn btn-reset" id="resetBtn">重置默认</button>
-        <button type="button" class="footer-btn btn-copy" id="copyJsonBtn">复制参数 JSON</button>
+        <button type="button" class="footer-btn btn-reset" id="resetBtn">重置</button>
+        <button type="button" class="footer-btn btn-json" id="copyJsonBtn">复制 JSON</button>
+        <button type="button" class="footer-btn btn-copy" id="openCodeModalBtn">导出组件代码</button>
       </footer>
     </aside>
+  </div>
+
+  <!-- 多框架组件代码导出弹窗 -->
+  <div class="modal-backdrop" id="codeModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="codeModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="codeModalTitle">导出多框架组件代码</h2>
+          <p>已同步当前调参台参数与 Image Reveal 出图过渡配置</p>
+        </div>
+        <button type="button" class="modal-close" id="closeCodeModalBtn" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="modal-toolbar">
+        <div class="fw-tabs" id="fwTabs" role="tablist">
+          <button type="button" class="fw-tab active" data-fw="react" role="tab">React</button>
+          <button type="button" class="fw-tab" data-fw="vue" role="tab">Vue 3</button>
+          <button type="button" class="fw-tab" data-fw="svelte" role="tab">Svelte</button>
+          <button type="button" class="fw-tab" data-fw="wc" role="tab">Web Component</button>
+          <button type="button" class="fw-tab" data-fw="vanilla" role="tab">Vanilla JS</button>
+        </div>
+        <div class="mode-switch" id="exportModeSwitch">
+          <button type="button" class="mode-btn active" data-mode="props">响应式 Props</button>
+          <button type="button" class="mode-btn" data-mode="json">JSON 透传</button>
+        </div>
+      </div>
+
+      <div class="install-strip">
+        <code id="installCmdText">npm install lumadot</code>
+        <button type="button" class="mini-copy-btn" id="copyInstallBtn">复制安装命令</button>
+      </div>
+
+      <pre class="code-preview"><code id="codePreviewText"></code></pre>
+
+      <div class="modal-footer">
+        <span class="modal-note">参数变更仅更新 GPU Uniform，不销毁重建 WebGL 画布 · 离屏自动休眠</span>
+        <button type="button" class="footer-btn btn-copy modal-copy-main" id="copySnippetBtn">复制组件代码</button>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">已复制参数 JSON</div>

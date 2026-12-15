@@ -1,18 +1,78 @@
 {
   "name": "lumadot",
-  "version": "0.1.0",
-  "description": "Zero-dependency WebGL2 Halftone Liquid Wave shader & AI image generation loading effect (4D Simplex double domain-warped chromatic dispersion).",
-  "main": "./src/lumadot.js",
+  "version": "0.2.0",
+  "description": "Zero-dependency WebGL2 Halftone Liquid Wave shader & AI image generation reveal component for React, Vue 3, Svelte, Web Components, and Vanilla JS.",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/lumadot.global.js",
+  "jsdelivr": "./dist/lumadot.global.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.mjs"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.mjs",
+      "require": "./dist/react.cjs",
+      "default": "./dist/react.mjs"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "import": "./dist/vue.mjs",
+      "require": "./dist/vue.cjs",
+      "default": "./dist/vue.mjs"
+    },
+    "./svelte": {
+      "types": "./dist/svelte.d.ts",
+      "import": "./dist/svelte.mjs",
+      "require": "./dist/svelte.cjs",
+      "default": "./dist/svelte.mjs"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "import": "./dist/element.mjs",
+      "require": "./dist/element.cjs",
+      "default": "./dist/element.mjs"
+    },
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
   "files": [
+    "dist",
     "src",
-    "index.html",
-    "playground",
-    "examples",
     "README.md",
     "README.zh-CN.md",
     "LICENSE"
   ],
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "vue": ">=3.2.0",
+    "svelte": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    }
+  },
+  "sideEffects": [
+    "./dist/element.mjs",
+    "./dist/element.cjs",
+    "./dist/element.global.js",
+    "./src/element.js"
+  ],
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
     "preview": "npx -y serve . -l 8765"
   },
   "keywords": [
@@ -26,13 +86,25 @@
     "domain-warping",
     "gemini",
     "ai-loader",
-    "image-generation"
+    "image-generation",
+    "image-reveal",
+    "react",
+    "vue",
+    "svelte",
+    "web-components"
   ],
   "author": "ColdSand803",
   "license": "MIT",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/ColdSand803/lumadot.git"
+    "url": "git+https://github.com/ColdSand803/lumadot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ColdSand803/lumadot/issues"
   },
   "homepage": "https://github.com/ColdSand803/lumadot#readme"
 }
